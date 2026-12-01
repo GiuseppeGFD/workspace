@@ -1,38 +1,39 @@
-# Workspace — Giuseppe Giovanni Farhat D'Elia
+# Workspace · Giuseppe Farhat
 
-Espacio centralizado de trabajo, laboratorio de pruebas y repositorio de desarrollo personal. Este repositorio alberga proyectos en curso, utilidades de automatización, arquitecturas de software y recursos técnicos desarrollados durante mi formación en Desarrollo de Aplicaciones Web (DAW).
+Repositorio donde guardo mis prácticas, ejercicios y pruebas del ciclo de **Desarrollo de Aplicaciones Web (DAW)**. Está organizado por módulo para poder seguir mi evolución.
 
----
-
-## Perfil Técnico
-
-Desarrollador orientado al backend y arquitectura web, enfocado en el diseño de soluciones eficientes, gestión de bases de datos relacionales y optimización de flujos de trabajo.
-
-* **Backend:** Java, PHP, Python
-* **Frontend:** JavaScript (ES6+), HTML5, CSS3
-* **Bases de Datos:** PostgreSQL, MySQL
-* **Entornos y Herramientas:** Git, Linux, Windows, VS Code, XAMPP
+> Para ver proyectos completos y presentables, mira
+> [**tienda-tech-php**](https://github.com/GiuseppeGFD/tienda-tech-php) (tienda online con carrito y pedidos) y
+> [**gestor-tareas-php**](https://github.com/GiuseppeGFD/gestor-tareas-php) (CRUD de tareas).
 
 ---
 
-## Contenido del Repositorio
+## Stack
 
-* **Proyectos & Módulos:** Implementaciones completas, pruebas de concepto y lógica de negocio.
-* **Automatización:** Scripts para el procesamiento de datos, utilidades del sistema y tareas repetitivas.
-* **Bases de Datos:** Modelado ER, esquemas de bases de datos relacionales, scripts SQL y optimización de consultas.
-* **Entorno & Configuración:** Plantillas de desarrollo, estructuras base y documentación técnica.
+| Área | Tecnologías |
+|---|---|
+| Backend | PHP 8, CodeIgniter, RedBeanPHP, Python |
+| Frontend | JavaScript (ES6+), HTML5, CSS3, Bootstrap 5 |
+| Bases de datos | SQLite, MySQL, PostgreSQL |
+| Herramientas | Git, GitHub, Linux, VS Code, XAMPP |
 
 ---
 
-## Estructura del Proyecto
+## Estructura
 
-```text
-workspace/
-├── 1-Entorno-Cliente-JS/      # Desarrollo Web en Entorno Cliente (JavaScript)
-├── 2-Entorno-Servidor-PHP/    # Desarrollo Web en Entorno Servidor (PHP, CodeIgniter)
-├── 3-Diseno-Interfaces/       # Diseño de Interfaces (HTML/CSS, Pencil)
-├── 4-Python/                  # Ejercicios y pruebas de Python
-├── 5-Digitalizacion/          # Digitalización
-├── Proyectos-personales/      # Proyectos propios (Finanzas, fardel)
-└── 0-Ignore/                  # Archivos sueltos de pruebas
-```
+| Carpeta | Contenido |
+|---|---|
+| `1-Entorno-Cliente-JS/` | Desarrollo web en entorno cliente: JavaScript, DOM, eventos y ejercicios por tema |
+| `2-Entorno-Servidor-PHP/` | Desarrollo web en entorno servidor: PHP, CodeIgniter y RedBeanPHP |
+| `3-Diseno-Interfaces/` | Diseño de interfaces: HTML/CSS, maquetación y prototipos |
+| `4-Python/` | Ejercicios de programación en Python |
+| `5-Digitalizacion/` | Módulo de digitalización |
+
+---
+
+## Contacto
+
+- LinkedIn: [giuseppe-farhat](https://www.linkedin.com/in/giuseppe-farhat)
+- GitHub: [@GiuseppeGFD](https://github.com/GiuseppeGFD)
+
+Estoy terminando DAW y busco mi primera oportunidad como **desarrollador web junior** en Madrid.
