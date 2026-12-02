@@ -8,7 +8,7 @@
 	<link rel="stylesheet" href="<?= base_url() ?>assets/css/bootstrap.min.css">
 	<script src="<?= base_url() ?>assets/js/bootstrap.bundle.min.js"></script>
 
-	<title>Plantilla 2026</title>
+	<title>PAP 2026</title>
 </head>
 
 <body>

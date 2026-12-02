@@ -9,7 +9,7 @@
 
 		<li class="nav-item dropdown">
 			<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
-				Listados
+				Elementos
 			</a>
 			<ul class="dropdown-menu ">
 				<li><a class="dropdown-item" href="<?= base_url() ?>pais/r">Países</a></li>
@@ -17,7 +17,7 @@
 				<li><a class="dropdown-item" href="<?= base_url() ?>persona/r">Personas</a></li>
 			</ul>
 		</li>
-
+		<!--
 		<li class="ms-auto">
 			<?php if (!isset($_header['persona'])): ?>
 				<a href="<?= base_url() ?>persona/login">LOGIN</a>
@@ -29,5 +29,6 @@
 				<a href="<?= base_url() ?>persona/logout">LOGOUT</a>
 			<?php endif; ?>
 		</li>
+			-->
 	</ul>
 </nav>

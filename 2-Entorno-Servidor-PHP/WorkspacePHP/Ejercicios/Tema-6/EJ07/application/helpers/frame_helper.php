@@ -1,24 +1,30 @@
 <?php
-function frame($controlador, $rutaVista, $datos = []) {
-    if (session_status() == PHP_SESSION_NONE) { session_start(); }
-    if (isset($_SESSION['nombreUsuario'])) {
-        $datos['_header']['usuario']['nombre'] = $_SESSION['nombreUsuario'];
+function frame($controlador, $rutaVista, $datos = [])
+{
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
     }
-    $controlador->load->view('_templates/head', $datos);
-    $controlador->load->view('_templates/header', $datos);
-    $controlador->load->view('_templates/nav', $datos);
+    if (isset($_SESSION['persona'])) {
+        $datos['_header']['user'] = $_SESSION['user'];
+    }
+    $controlador->load->view('_t/head', $datos);
+    $controlador->load->view('_t/header', $datos);
+    $controlador->load->view('_t/nav', $datos);
     $controlador->load->view($rutaVista, $datos);
-    $controlador->load->view('_templates/footer', $datos);
-    $controlador->load->view('_templates/end');
+    $controlador->load->view('_t/footer', $datos);
+    $controlador->load->view('_t/end');
 }
 
-// Patrón PRG: guarda mensaje en sesión y redirige por GET a info
-function prg($mensaje = 'Pulsa el botón para volver', $link = '', $severidad = 'success') {
-    if (session_status() == PHP_SESSION_NONE) { session_start(); }
-    $_SESSION['_mensaje']   = $mensaje;
-    $_SESSION['_link']      = $link;
-    $_SESSION['_severidad'] = $severidad; // success | warning | danger
-    header('Location: ' . base_url() . 'info');
-    exit;
+function prg($mensaje = 'Pulsa el botón para volver', $link = '', $severidad = 'danger')
+{
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
+    $_SESSION['_msg']['text'] = $mensaje;
+    $_SESSION['_msg']['uri'] = $link;
+    $_SESSION['_msg']['severity'] = $severidad;
+
+    header('Location:' . base_url() . 'info');
 }
+
 ?>
