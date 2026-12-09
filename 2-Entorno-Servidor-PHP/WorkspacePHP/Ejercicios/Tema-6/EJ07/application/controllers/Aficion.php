@@ -16,7 +16,7 @@ class Aficion extends CI_Controller
         $nombre = isset($_POST['nombre']) ? $_POST['nombre'] : null;
         $this->load->model('Aficion_model');
         try {
-            $this->aficion_model->c($nombre);
+            $this->Aficion_model->c($nombre);
             header('Location:' . base_url() . 'aficion/r');
         } catch (Exception $e) {
             prg($e->getMessage(), 'aficion/c');
@@ -26,7 +26,7 @@ class Aficion extends CI_Controller
     function r()
     {
         $this->load->model('Aficion_model');
-        $data['aficiones'] = $this->Aficion_model->r();
+        $data['aficion'] = $this->Aficion_model->r(); // _beans
         frame($this, 'aficion/r', $data);
     }
 
@@ -57,9 +57,9 @@ class Aficion extends CI_Controller
     {
         $id = isset($_POST['id']) ? $_POST['id'] : null;
         $nombre = isset($_POST['nombre']) ? $_POST['nombre'] : null;
-        $this->load->model('aficion_model');
+        $this->load->model('Aficion_model');
         try {
-            $this->aficion_model->u($id, $nombre);
+            $this->Aficion_model->u($id, $nombre);
             header('Location:' . base_url() . 'aficion/r');
         } catch (Exception $e) {
             prg($e->getMessage(), 'aficion/u?id=' . $id);

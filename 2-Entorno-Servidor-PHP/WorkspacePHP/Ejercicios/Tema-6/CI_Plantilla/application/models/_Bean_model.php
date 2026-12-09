@@ -49,7 +49,7 @@ class _Bean_model extends CI_Model
         if ($_bean->id == 0) {
             throw new Exception("El id de _bean no existe");
         }
-        if (R::findOne('bean', 'nombre=:nombre', [':nombre' => $nombre]) != null) {
+        if (R::findOne('bean', 'nombre=:nombre AND id<>:id', [':nombre' => $nombre, ':id' => $id]) != null) {
             throw new Exception("El _bean $nombre ya existe");
         }
         $_bean->nombre = $nombre;

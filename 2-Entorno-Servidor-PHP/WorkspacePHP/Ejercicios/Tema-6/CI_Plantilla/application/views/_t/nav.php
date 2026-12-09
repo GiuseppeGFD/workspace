@@ -1,34 +1,44 @@
-<nav class="container bg-dark  rounded">
-	<ul class="nav nav-tabs align-items-center">
+<nav class="navbar navbar-expand navbar-dark app-nav mb-4">
+	<div class="container">
+		<a class="navbar-brand" href="<?= base_url() ?>">
+			<span class="icono icono-casa" role="img" aria-label="INICIO"></span>
+			PAP 2026
+		</a>
 
-		<li class="nav-item navbar-brand">
-			<a class="nav-link " aria-current="page" href="<?= base_url() ?>">
-				<img src="<?= base_url() ?>assets/img/icons/home.png" alt="INICIO" style="width:40px;">
-			</a>
-		</li>
-
-		<li class="nav-item dropdown">
-			<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
-				Elementos
-			</a>
-			<ul class="dropdown-menu ">
-				<li><a class="dropdown-item" href="<?= base_url() ?>pais/r">Países</a></li>
-				<li><a class="dropdown-item" href="<?= base_url() ?>aficion/r">Aficiones</a></li>
-				<li><a class="dropdown-item" href="<?= base_url() ?>persona/r">Personas</a></li>
-			</ul>
-		</li>
+		<ul class="navbar-nav me-auto">
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+					aria-expanded="false">
+					Liga
+				</a>
+				<ul class="dropdown-menu">
+					<li><a class="dropdown-item" href="<?= base_url() ?>equipo/r">Equipos</a></li>
+					<li><a class="dropdown-item" href="<?= base_url() ?>jornada/r">Jornadas</a></li>
+					<li><a class="dropdown-item" href="<?= base_url() ?>resultado/r">Resultados</a></li>
+				</ul>
+			</li>
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+					aria-expanded="false">
+					Elementos
+				</a>
+				<ul class="dropdown-menu">
+					<li><a class="dropdown-item" href="<?= base_url() ?>pais/r">Países</a></li>
+					<li><a class="dropdown-item" href="<?= base_url() ?>aficion/r">Aficiones</a></li>
+					<li><a class="dropdown-item" href="<?= base_url() ?>persona/r">Personas</a></li>
+				</ul>
+			</li>
+		</ul>
 		<!--
-		<li class="ms-auto">
+		<div class="ms-auto">
 			<?php if (!isset($_header['persona'])): ?>
-				<a href="<?= base_url() ?>persona/login">LOGIN</a>
-				<a href="<?= base_url() ?>persona/c">REGISTRO</a>
+				<a class="nav-link d-inline" href="<?= base_url() ?>persona/login">LOGIN</a>
+				<a class="nav-link d-inline" href="<?= base_url() ?>persona/c">REGISTRO</a>
 			<?php else: ?>
-				<span class="text-white">Hola
-					<?= $_header['persona']->nombre ?>
-				</span>
-				<a href="<?= base_url() ?>persona/logout">LOGOUT</a>
+				<span class="text-white">Hola <?= $_header['persona']->nombre ?></span>
+				<a class="nav-link d-inline" href="<?= base_url() ?>persona/logout">LOGOUT</a>
 			<?php endif; ?>
-		</li>
-			-->
-	</ul>
+		</div>
+		-->
+	</div>
 </nav>

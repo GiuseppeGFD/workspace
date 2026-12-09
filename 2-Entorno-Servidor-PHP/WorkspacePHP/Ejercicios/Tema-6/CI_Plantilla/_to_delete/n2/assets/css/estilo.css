@@ -1,0 +1,239 @@
+/* ==========================================================================
+   estilo.css  -  Estilos propios, encima de Bootstrap 5.
+
+   CÓMO CAMBIAR EL ASPECTO EN EL EXAMEN (30 segundos):
+   en  application/views/_t/head.php  cambia la clase del <body>:
+       tema-indigo | tema-azul | tema-verde | tema-naranja | tema-rojo | tema-oscuro
+   Para un color propio, edita las variables de ese tema (o de :root).
+   ========================================================================== */
+
+/* ---------- 1. TEMAS (solo variables de color) ---------- */
+:root, .tema-indigo {
+    --color-primario: #4f46e5;
+    --color-primario-oscuro: #4338ca;
+    --color-nav: #1e293b;
+    --color-fondo: #f1f5f9;
+    --anillo: rgba(79, 70, 229, .22);
+    --color-etiqueta-fondo: #eef2ff;
+    --color-etiqueta-texto: #4338ca;
+}
+.tema-azul {
+    --color-primario: #2563eb; --color-primario-oscuro: #1d4ed8;
+    --color-nav: #0f172a; --color-fondo: #eff6ff; --anillo: rgba(37, 99, 235, .22);
+    --color-etiqueta-fondo: #dbeafe; --color-etiqueta-texto: #1d4ed8;
+}
+.tema-verde {
+    --color-primario: #059669; --color-primario-oscuro: #047857;
+    --color-nav: #064e3b; --color-fondo: #f0fdf4; --anillo: rgba(5, 150, 105, .22);
+    --color-etiqueta-fondo: #d1fae5; --color-etiqueta-texto: #047857;
+}
+.tema-naranja {
+    --color-primario: #ea580c; --color-primario-oscuro: #c2410c;
+    --color-nav: #431407; --color-fondo: #fff7ed; --anillo: rgba(234, 88, 12, .22);
+    --color-etiqueta-fondo: #ffedd5; --color-etiqueta-texto: #c2410c;
+}
+.tema-rojo {
+    --color-primario: #e11d48; --color-primario-oscuro: #be123c;
+    --color-nav: #4c0519; --color-fondo: #fff1f2; --anillo: rgba(225, 29, 72, .22);
+    --color-etiqueta-fondo: #ffe4e6; --color-etiqueta-texto: #be123c;
+}
+.tema-oscuro {
+    --color-primario: #6366f1; --color-primario-oscuro: #4f46e5;
+    --color-nav: #020617; --color-fondo: #0b1120; --anillo: rgba(99, 102, 241, .35);
+    --color-panel: #111827; --color-borde: #243044; --color-texto: #e5e7eb; --color-suave: #94a3b8;
+    --color-input: #0f172a; --color-hover: #1a2438;
+    --color-etiqueta-fondo: #1e1b4b; --color-etiqueta-texto: #c7d2fe;
+    --sombra: 0 1px 3px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+/* ---------- 2. Variables comunes ---------- */
+:root {
+    --color-panel: #ffffff;
+    --color-borde: #e2e8f0;
+    --color-texto: #0f172a;
+    --color-suave: #64748b;
+    --color-input: #ffffff;
+    --color-hover: #f1f5f9;
+    --color-peligro: #dc2626;
+    --color-peligro-fondo: #fee2e2;
+    --radio: 14px;
+    --sombra: 0 1px 3px rgba(15, 23, 42, .08), 0 10px 28px rgba(15, 23, 42, .07);
+}
+.tema-oscuro { --color-peligro: #f87171; --color-peligro-fondo: #3f1d24; }
+
+body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+}
+a { color: var(--color-primario); }
+
+/* ---------- 3. Iconos (SVG incrustados; heredan el color del texto) ---------- */
+.icono {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    background-color: currentColor;
+    vertical-align: -0.2em;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center;  mask-position: center;
+    -webkit-mask-size: contain;     mask-size: contain;
+}
+.icono-editar { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'/%3E%3C/svg%3E"); }
+.icono-borrar { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'/%3E%3Cpath d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'/%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3Cpath d='M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'/%3E%3Cpath d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'/%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3Cpath d='M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'/%3E%3C/svg%3E"); }
+.icono-mas { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E"); }
+.icono-casa { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E"); }
+.icono-volver { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'/%3E%3Cpolyline points='12 19 5 12 12 5'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'/%3E%3Cpolyline points='12 19 5 12 12 5'/%3E%3C/svg%3E"); }
+
+/* ---------- 4. Barra de navegación ---------- */
+.app-nav {
+    background: var(--color-nav);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+    border-bottom: 3px solid var(--color-primario);
+}
+.app-nav .navbar-brand { font-weight: 700; letter-spacing: .02em; display: flex; align-items: center; gap: .55rem; }
+.app-nav .navbar-brand .icono { width: 1.4rem; height: 1.4rem; color: #fff; }
+.app-nav .nav-link { color: #cbd5e1; border-radius: 8px; padding-inline: .9rem; }
+.app-nav .nav-link:hover, .app-nav .nav-link:focus, .app-nav .show > .nav-link { color: #fff; background: rgba(255, 255, 255, .1); }
+.app-nav .dropdown-menu {
+    background: var(--color-panel);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    padding: .4rem;
+}
+.app-nav .dropdown-item { color: var(--color-texto); border-radius: 8px; }
+.app-nav .dropdown-item:hover { background: var(--color-hover); color: var(--color-primario); }
+.app-nav .dropdown-item:active { background: var(--color-primario); color: #fff; }
+
+/* ---------- 5. Tarjeta de contenido ---------- */
+.panel {
+    background: var(--color-panel);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1.75rem;
+}
+.panel-estrecho { max-width: 580px; margin-inline: auto; }
+
+.cabecera-pagina {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .75rem; margin-bottom: 1.25rem;
+}
+.cabecera-pagina h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+
+/* ---------- 6. Botones ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+.btn-primary {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: #fff;
+    border-radius: 9px;
+    font-weight: 600;
+    padding: .5rem 1.15rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--color-primario-oscuro);
+    border-color: var(--color-primario-oscuro);
+    color: #fff;
+}
+.btn-primary:focus { box-shadow: 0 0 0 .22rem var(--anillo); }
+.btn-secundario {
+    border: 1px solid var(--color-borde);
+    background: var(--color-panel);
+    color: var(--color-texto);
+    border-radius: 9px;
+    font-weight: 600;
+    padding: .5rem 1.15rem;
+}
+.btn-secundario:hover { background: var(--color-hover); color: var(--color-texto); }
+
+/* botones de icono (editar / borrar) */
+.btn-icono {
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    padding: .45rem;
+    line-height: 0;
+    color: var(--color-suave);
+    transition: background .15s, color .15s;
+}
+.btn-icono .icono { width: 1.25rem; height: 1.25rem; }
+.btn-icono:hover, .btn-icono:focus-visible { background: var(--anillo); color: var(--color-primario); }
+.btn-icono.peligro:hover, .btn-icono.peligro:focus-visible { background: var(--color-peligro-fondo); color: var(--color-peligro); }
+
+/* ---------- 7. Formularios ---------- */
+.form-label { font-weight: 600; font-size: .9rem; margin-bottom: .3rem; color: var(--color-texto); }
+.form-control, .form-select {
+    background-color: var(--color-input);
+    color: var(--color-texto);
+    border-radius: 9px;
+    border: 1px solid var(--color-borde);
+    padding: .6rem .85rem;
+}
+.form-control:focus, .form-select:focus {
+    background-color: var(--color-input);
+    color: var(--color-texto);
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 .22rem var(--anillo);
+}
+.tema-oscuro .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
+}
+.acciones-form { display: flex; gap: .6rem; margin-top: 1.6rem; }
+
+/* ---------- 8. Tablas ---------- */
+.tabla-datos { margin: 0; vertical-align: middle; color: var(--color-texto); border-color: var(--color-borde); }
+.tabla-datos thead th {
+    font-size: .74rem; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--color-suave);
+    border-bottom: 2px solid var(--color-borde);
+    white-space: nowrap;
+}
+.tabla-datos tbody td { border-color: var(--color-borde); }
+.tabla-datos tbody tr:hover > * { background: var(--color-hover); }
+.tabla-datos td, .tabla-datos th { padding: .85rem .75rem; }
+.col-accion { width: 1%; text-align: center; white-space: nowrap; }
+
+/* etiqueta tipo "pastilla" para valores relacionados (p. ej. el país) */
+.etiqueta {
+    display: inline-block;
+    background: var(--color-etiqueta-fondo);
+    color: var(--color-etiqueta-texto);
+    border-radius: 999px;
+    padding: .2rem .7rem;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.vacio {
+    text-align: center; color: var(--color-suave);
+    padding: 2.5rem 1rem;
+    border: 2px dashed var(--color-borde);
+    border-radius: var(--radio);
+}
+
+/* ---------- 9. Mensajes (pantalla /info) ---------- */
+.mensaje { border-radius: var(--radio); font-size: 1.1rem; font-weight: 600; }
+
+/* ---------- 10. Portada ---------- */
+.portada-titulo { font-weight: 800; letter-spacing: -.01em; }
+.tarjeta-enlace {
+    display: block; text-decoration: none;
+    color: var(--color-texto);
+    background: var(--color-panel);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+    transition: transform .15s, border-color .15s;
+}
+.tarjeta-enlace:hover { transform: translateY(-3px); border-color: var(--color-primario); color: var(--color-primario); }
+.tarjeta-enlace strong { display: block; font-size: 1.15rem; }
+.tarjeta-enlace span { color: var(--color-suave); font-size: .9rem; }
+
+@media (max-width: 576px) {
+    .panel { padding: 1.1rem; }
+}

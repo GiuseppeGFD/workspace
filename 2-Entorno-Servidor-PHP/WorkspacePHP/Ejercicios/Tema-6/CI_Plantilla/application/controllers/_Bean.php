@@ -46,7 +46,7 @@ class _Bean extends CI_Controller
         $id = isset($_GET['id']) ? $_GET['id'] : null;
         $this->load->model('_Bean_model');
         try {
-            $data['bean'] = $this->_Bean_model->getById($id);
+            $data['_bean'] = $this->_Bean_model->getById($id);
             frame($this, '_bean/u', $data);
         } catch (Exception $e) {
             prg($e->getMessage(), '_bean/r');

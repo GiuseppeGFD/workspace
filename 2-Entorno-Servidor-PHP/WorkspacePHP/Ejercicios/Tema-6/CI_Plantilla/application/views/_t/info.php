@@ -1,7 +1,8 @@
 <div class="container">
-	<h2 class="alert alert-<?= $severity ?>">
-		<?= $msg ?>
-	</h2>
-
-	<button onclick="window.location.href='<?= base_url() . $uri ?>'" autofocus="autofocus">Volver</button>
+	<div class="panel panel-estrecho text-center">
+		<h2 class="mensaje alert alert-<?= $severity ?>">
+			<?= $msg ?>
+		</h2>
+		<a class="btn btn-primary" href="<?= base_url() . $uri ?>" autofocus="autofocus"><span class="icono icono-volver" aria-hidden="true"></span> Volver</a>
+	</div>
 </div>
