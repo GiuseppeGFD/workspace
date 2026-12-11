@@ -1,16 +1,27 @@
 <?php
 class Compania_model extends CI_Model
 {
-    public function c($nombre)
+    public function c($codigo, $nombre, $flota)
     {
+        if ($codigo == '') {
+            throw new Exception("El codigo de compania no puede estar vacío");
+        }
         if ($nombre == '') {
             throw new Exception("El nombre de compania no puede estar vacío");
+        }
+        if ($flota == '') {
+            throw new Exception("La flota de compania no puede estar vacío");
+        }
+        if (R::findOne('compania', 'codigo=:codigo', [':codigo' => $codigo]) != null) {
+            throw new Exception("El compania con codigo $codigo ya existe");
         }
         if (R::findOne('compania', 'nombre=:nombre', [':nombre' => $nombre]) != null) {
             throw new Exception("El compania $nombre ya existe");
         }
         $compania = R::dispense('compania');
         $compania->nombre = $nombre;
+        $compania->codigo = $codigo;
+        $compania->flota = $flota;
         R::store($compania);
 
 
@@ -40,19 +51,30 @@ class Compania_model extends CI_Model
         return R::load('compania', $id);
     }
 
-    public function u($id, $nombre)
+    public function u($id, $codigo, $nombre, $flota)
     {
         if ($nombre == '') {
             throw new Exception("El nombre de compania no puede estar vacío");
+        }
+        if ($codigo == '') {
+            throw new Exception("El codigo de compania no puede estar vacío");
+        }
+        if ($flota == '' or (int) $flota < 1) {
+            throw new Exception("flota no puede estar vacío o ser menor que 1");
         }
         $compania = R::load('compania', $id);
         if ($compania->id == 0) {
             throw new Exception("El id de compania no existe");
         }
         if (R::findOne('compania', 'nombre=:nombre AND id<>:id', [':nombre' => $nombre, ':id' => $id]) != null) {
-            throw new Exception("El compania $nombre ya existe");
+            throw new Exception("La compania $nombre ya existe");
+        }
+        if (R::findOne('compania', 'codigo=:codigo AND id<>:id', [':codigo' => $codigo, ':id' => $id]) != null) {
+            throw new Exception("una compañia con codigo $codigo ya existe");
         }
         $compania->nombre = $nombre;
+        $compania->codigo = $codigo;
+        $compania->flota = $flota;
         R::store($compania);
     }
 }

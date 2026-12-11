@@ -14,9 +14,11 @@ class Compania extends CI_Controller
     function cPost()
     {
         $nombre = isset($_POST['nombre']) ? $_POST['nombre'] : null;
+        $codigo = isset($_POST['codigo']) ? $_POST['codigo'] : null;
+        $flota = isset($_POST['flota']) ? $_POST['flota'] : null;
         $this->load->model('Compania_model');
         try {
-            $this->Compania_model->c($nombre);
+            $this->Compania_model->c($codigo, $nombre, $flota);
             header('Location:' . base_url() . 'compania/r');
         } catch (Exception $e) {
             prg($e->getMessage(), 'compania/c');
@@ -57,9 +59,11 @@ class Compania extends CI_Controller
     {
         $id = isset($_POST['id']) ? $_POST['id'] : null;
         $nombre = isset($_POST['nombre']) ? $_POST['nombre'] : null;
+        $codigo = isset($_POST['codigo']) ? $_POST['codigo'] : null;
+        $flota = isset($_POST['flota']) ? $_POST['flota'] : null;
         $this->load->model('Compania_model');
         try {
-            $this->Compania_model->u($id, $nombre);
+            $this->Compania_model->u($id, $codigo, $nombre, $flota);
             header('Location:' . base_url() . 'compania/r');
         } catch (Exception $e) {
             prg($e->getMessage(), 'compania/u?id=' . $id);

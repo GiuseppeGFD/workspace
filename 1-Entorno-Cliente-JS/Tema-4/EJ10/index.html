@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 10 - JavaScript</title>
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <form name="fomulario1" onsubmit="return miFuncion()">
+        <legend>Elige una opcion:</legend>
+
+        <div>
+            <input type="checkbox" name="opcion[]" value="opcion 1">
+            <label for="html">Opcion 1</label>
+        </div>
+        <div>
+            <input type="checkbox" name="opcion[]" value="opcion 2">
+            <label for="html">Opcion 2</label>
+        </div>
+        <div>
+            <input type="checkbox" name="opcion[]" value="opcion 3">
+            <label for="html">Opcion 3</label>
+        </div>
+        <div>
+            <input type="checkbox" name="opcion[]" value="opcion 4">
+            <label for="html">Opcion 4</label>
+        </div>
+        <input type="button" name="marcarTodo" value="marcar todo">
+        <input type="button" name="desmarcarTodo" value="desmarcar todo">
+        <input type="button" name="elementoSeleccionado" value="Elementos seleccionado">
+    </form>
+
+    <div id="miDiv"></div>
+</body>
+
+</html>

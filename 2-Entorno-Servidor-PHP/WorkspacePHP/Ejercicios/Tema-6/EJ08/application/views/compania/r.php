@@ -12,7 +12,10 @@
                 <table class="table tabla-datos">
                     <thead>
                         <tr>
+                            <th>Codigo</th>
                             <th>Nombre</th>
+                            <th>Flota</th>
+                            <th class="col-accion">ver vuelos</th>
                             <th class="col-accion">Editar</th>
                             <th class="col-accion">Borrar</th>
                         </tr>
@@ -20,7 +23,17 @@
                     <tbody>
                         <?php foreach ($companias as $compania): ?>
                             <tr>
+                                <td><?= $compania->codigo ?></td>
                                 <td><?= $compania->nombre ?></td>
+                                <td><?= $compania->flota ?></td>
+                                <td class="col-accion">
+                                    <form action="<?= base_url() ?>vuelo/listar?c=<?= $compania->codigo ?>" method="post">
+                                        <input type="hidden" name="id" value="<?= $compania->id ?>" />
+                                        <button type="submit" class="btn-icono ver" title="Ver" aria-label="Ver">
+                                            <span class="icono icono-editar" aria-hidden="true"></span>
+                                        </button>
+                                    </form>
+                                </td>
                                 <td class="col-accion">
                                     <form action="<?= base_url() ?>compania/u" method="get">
                                         <input type="hidden" name="id" value="<?= $compania->id ?>" />
