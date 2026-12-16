@@ -59,8 +59,8 @@ class Compania_model extends CI_Model
         if ($codigo == '') {
             throw new Exception("El codigo de compania no puede estar vacío");
         }
-        if ($flota == '' or (int) $flota < 1) {
-            throw new Exception("flota no puede estar vacío o ser menor que 1");
+        if (!ctype_digit((string) $flota) || (int) $flota < 1) {
+            throw new Exception("La flota debe ser un número entero mayor o igual que 1");
         }
         $compania = R::load('compania', $id);
         if ($compania->id == 0) {

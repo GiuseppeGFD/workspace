@@ -27,12 +27,11 @@
                                 <td><?= $compania->nombre ?></td>
                                 <td><?= $compania->flota ?></td>
                                 <td class="col-accion">
-                                    <form action="<?= base_url() ?>vuelo/listar?c=<?= $compania->codigo ?>" method="post">
-                                        <input type="hidden" name="id" value="<?= $compania->id ?>" />
-                                        <button type="submit" class="btn-icono ver" title="Ver" aria-label="Ver">
-                                            <span class="icono icono-editar" aria-hidden="true"></span>
-                                        </button>
-                                    </form>
+                                    <a class="btn-icono d-inline-block"
+                                        href="<?= base_url() ?>vuelo/listar?c=<?= $compania->codigo ?>" title="Ver vuelos"
+                                        aria-label="Ver vuelos">
+                                        <span class="icono icono-ver" aria-hidden="true"></span>
+                                    </a>
                                 </td>
                                 <td class="col-accion">
                                     <form action="<?= base_url() ?>compania/u" method="get">

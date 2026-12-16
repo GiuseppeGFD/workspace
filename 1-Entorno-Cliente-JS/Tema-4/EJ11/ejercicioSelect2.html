@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio Select 2</title>
+</head>
+
+<body>
+    <form name="formulario">
+        Introduzca texto:
+        <input type="text" name="texto" size="30">
+        <input type="button" name="anadir" value="Añadir" disabled>
+        <br>
+        <select name="izquierda" size="5" multiple style="width:150px">
+            <option>Opcion 1</option>
+            <option>Opcion 2</option>
+            <option>Opcion 3</option>
+        </select>
+        <input type="button" name="der" value=">>">
+        <input type="button" name="izq" value="<<">
+        <input type="button" name="todasDer" value=">>|">
+        <input type="button" name="todasIzq" value="|<<">
+        <input type="button" name="x1" value="X1">
+        <input type="button" name="x2" value="X2">
+        <select name="derecha" size="5" multiple style="width:150px"></select>
+        <br>
+        <input type="button" name="copiarDer" value="Copiar a la Derecha">
+        <input type="button" name="copiarIzq" value="Copiar a la izquierda">
+        <br>
+        <input type="button" name="borrarIzq" value="Borrar de la izquierda">
+        <input type="button" name="borrarDer" value="Borrar de la Derecha">
+    </form>
+
+    <script>
+
+        function pasarSeleccionadas(origen, destino, mover) {
+            var textos = [];
+            for (var i = 0; i < origen.options.length; i++) {
+                if (origen.options[i].selected) {
+                    textos.push(origen.options[i].text);
+                }
+            }
+            for (var j = 0; j < textos.length; j++) {
+                destino.options[destino.options.length] = new Option(textos[j], textos[j]);
+            }
+            if (mover) {
+                for (var k = origen.options.length - 1; k >= 0; k--) {
+                    if (origen.options[k].selected) {
+                        origen.options[k] = null;
+                    }
+                }
+            }
+        }
+
+        function pasarTodas(origen, destino) {
+            for (var i = 0; i < origen.options.length; i++) {
+                destino.options[destino.options.length] =
+                    new Option(origen.options[i].text, origen.options[i].value);
+            }
+            vaciar(origen);
+        }
+
+        function vaciar(select) {
+            for (var i = select.options.length - 1; i >= 0; i--) {
+                select.options[i] = null;
+            }
+        }
+
+        function borrarSeleccionadas(select) {
+            for (var i = select.options.length - 1; i >= 0; i--) {
+                if (select.options[i].selected) {
+                    select.options[i] = null;
+                }
+            }
+        }
+
+
+        window.onload = function () {
+
+            var f = document.forms["formulario"];
+            f.texto.onkeyup = function () {
+                f.anadir.disabled = (f.texto.value.length == 0);
+            };
+            f.texto.oninput = f.texto.onkeyup;
+
+            f.anadir.onclick = function () {
+                if (f.texto.value.length > 0) {
+                    f.izquierda.options[f.izquierda.options.length] =
+                        new Option(f.texto.value, f.texto.value);
+                    f.texto.value = "";
+                    f.anadir.disabled = true;
+                }
+            };
+
+            f.der.onclick = function () {
+                pasarSeleccionadas(f.izquierda, f.derecha, true);
+            };
+            f.izq.onclick = function () {
+                pasarSeleccionadas(f.derecha, f.izquierda, true);
+            };
+            f.todasDer.onclick = function () {
+                pasarTodas(f.izquierda, f.derecha);
+            };
+            f.todasIzq.onclick = function () {
+                pasarTodas(f.derecha, f.izquierda);
+            };
+
+            f.x1.onclick = function () {
+                vaciar(f.derecha);
+            };
+            f.x2.onclick = function () {
+                vaciar(f.izquierda);
+            };
+
+            f.copiarDer.onclick = function () {
+                pasarSeleccionadas(f.izquierda, f.derecha, false);
+            };
+            f.copiarIzq.onclick = function () {
+                pasarSeleccionadas(f.derecha, f.izquierda, false);
+            };
+
+            f.borrarIzq.onclick = function () {
+                borrarSeleccionadas(f.izquierda);
+            };
+            f.borrarDer.onclick = function () {
+                borrarSeleccionadas(f.derecha);
+            };
+
+        };
+    </script>
+</body>
+
+</html>
