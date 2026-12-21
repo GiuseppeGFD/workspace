@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 12 - Matricula</title>
+</head>
+
+<body>
+    <form name="formulario" action="#" onsubmit="return validar();">
+        <p><label>Matricula española: <input type="text" name="matricula"></label></p>
+        <input type="submit" value="Enviar">
+    </form>
+
+
+    <script>
+        function comprobar(campo, patron, mensaje) {
+            if (patron.test(campo.value)) {
+                return alert('Es correcto');
+            }
+            alert(mensaje);
+            campo.focus();
+            campo.select();
+            return false;
+        }
+
+        function validar() {
+            const f = document.formulario;
+
+            return comprobar(f.matricula, /^[0-9]{4}[\s\|-]{1}[BCDFGHJKLMNPRSTVWXYZ]{3}$/, "Tiene que ser una matricula valida");
+        }
+    </script>
+</body>
+
+</html>

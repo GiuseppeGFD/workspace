@@ -1,0 +1,199 @@
+El taller de Papá Noel
+1. Descripción del proyecto
+Se acerca la Navidad y Papá Noel necesita organizar el trabajo de su taller. 
+Para ello, quiere desarrollar un programa en Python que permita gestionar los 
+juguetes disponibles, registrar los encargos de los niños y controlar el proceso de fabricación.
+
+El programa deberá permitir consultar y modificar la información del taller, 
+gestionar los encargos y obtener diferentes estadísticas sobre el trabajo realizado.
+
+Para desarrollar la aplicación se utilizarán principalmente listas y listas de listas, 
+junto con los métodos y operaciones estudiados en clase.
+
+2. Datos iniciales
+2.1. Catálogo de juguetes
+El taller dispone de un catálogo inicial de 20 juguetes. Los nombres de los juguetes 
+y las unidades disponibles se proporcionan a continuación. El programa deberá partir 
+de estos datos, sin solicitar al usuario que cree el catálogo.
+
+Cada juguete se representará mediante una lista con dos elementos:
+
+[nombre_juguete, unidades_disponibles]
+
+El catálogo completo será una lista de listas:
+
+catalogo = [
+    ["Bicicleta", 5],
+    ["Muñeca", 8],
+    ["Construcciones", 6],
+    ["Coche teledirigido", 4],
+    ["Patinete", 5],
+    ["Pelota", 10],
+    ["Tren eléctrico", 3],
+    ["Puzzle", 7],
+    ["Cocina de juguete", 4],
+    ["Disfraz de pirata", 6],
+    ["Robot", 5],
+    ["Juego de mesa", 8],
+    ["Casa de muñecas", 3],
+    ["Set de pinturas", 6],
+    ["Dinosaurio", 7],
+    ["Peluche de oso", 9],
+    ["Balón de fútbol", 8],
+    ["Instrumento musical", 4],
+    ["Garaje de coches", 5],
+    ["Juego de ciencia", 3]
+]
+No será necesario añadir nuevos juguetes. El catálogo inicial deberá utilizarse para generar y gestionar los encargos y actualizar las existencias cuando se asigne o se elimine un regalo.
+
+2.2. Lista de destinatarios
+Se proporcionará una cadena de texto con los nombres de los 15 destinatarios, separados por punto y coma:
+
+destinatarios_texto = "Laura;Marcos;Nadia;Pablo;Lucía;Diego;Carmen;Mario;Sofía;Hugo;Elena;Daniel;Paula;Álvaro;Claudia"
+Al iniciar el programa, se deberá utilizar el método split(";") para transformar esta cadena en una lista de destinatarios.
+
+Cada destinatario podrá tener un único encargo, por lo que no podrá aparecer en más de un encargo.
+
+2.3. Estados y prioridades
+Los encargos tendrán diferentes estados de fabricación. Para representar los estados se utilizará una lista con los siguientes valores:
+
+estados = ["Pendiente", "En fabricación", "Terminado"]
+También se utilizará una lista para representar las prioridades:
+
+prioridades = [1, 2, 3]
+La prioridad 1 será baja, la 2 media y la 3 alta.
+
+Importante: No se permite utilizar enumeraciones (enum) ni clases para representar los estados o las prioridades. Se deberán utilizar las listas indicadas.
+
+2.4. Lista de encargos
+Inicialmente, la lista de encargos estará vacía.
+
+Cada encargo se representará mediante una lista con cinco elementos, en el siguiente orden:
+
+[id, destinatario, juguete, prioridad, estado]
+
+Por ejemplo:
+
+encargo = [1, "Laura", "Bicicleta", 3, "Pendiente"]
+El identificador será único para cada encargo.
+
+3. Generación inicial de encargos
+Al iniciar el programa, se generarán aleatoriamente entre 10 y 15 encargos.
+
+Para ello, se tendrán en cuenta las siguientes condiciones:
+
+• Cada encargo tendrá un identificador único.
+
+• Cada destinatario podrá recibir un único regalo.
+
+• Un mismo juguete podrá asignarse a diferentes destinatarios, siempre que queden unidades disponibles.
+
+• Al asignar un juguete a un encargo, se deberá actualizar el stock del catálogo.
+
+• La prioridad y el estado inicial de cada encargo se asignarán aleatoriamente utilizando los valores de las listas correspondientes.
+
+• No se podrán generar encargos para juguetes sin existencias.
+
+Se utilizarán las funciones del módulo random necesarias para realizar las asignaciones aleatorias.
+
+4. Funcionamiento del programa
+Una vez inicializados los datos y generados los encargos, el programa mostrará un menú que permitirá realizar diferentes operaciones.
+
+Opción 1. Consultar el catálogo
+Mostrar todos los juguetes disponibles y sus unidades en stock.
+
+También se deberá poder consultar qué juguetes tienen existencias y cuáles están agotados.
+
+Opción 2. Consultar los encargos
+Mostrar todos los encargos registrados, indicando su identificador, destinatario, juguete, prioridad y estado.
+
+Se deberá ofrecer la posibilidad de consultar:
+
+• Todos los encargos.
+
+• Los encargos de un estado determinado.
+
+• Los encargos de una prioridad determinada.
+
+Opción 3. Buscar un encargo
+Permitir localizar un encargo a partir de su identificador o del nombre del destinatario.
+
+Si existe, se mostrará toda su información. En caso contrario, se informará al usuario.
+
+Opción 4. Modificar el estado de un encargo
+Permitir seleccionar un encargo mediante su identificador y modificar su estado.
+
+El nuevo estado deberá seleccionarse entre los valores disponibles en la lista de estados.
+
+Opción 5. Modificar la prioridad de un encargo
+Permitir seleccionar un encargo y cambiar su prioridad.
+
+El nuevo valor deberá pertenecer a la lista de prioridades.
+
+Opción 6. Añadir un nuevo encargo
+Permitir registrar manualmente un nuevo encargo.
+
+Se deberán comprobar las siguientes condiciones:
+
+• El destinatario debe existir en la lista de destinatarios.
+
+• El destinatario no debe tener ya otro encargo.
+
+• El juguete debe existir en el catálogo.
+
+• Debe haber unidades disponibles del juguete seleccionado.
+
+• La prioridad debe ser válida.
+
+Una vez registrado el encargo, se actualizará el stock del juguete correspondiente y se asignará el estado inicial «Pendiente».
+
+Opción 7. Eliminar un encargo
+Permitir eliminar un encargo a partir de su identificador.
+
+Al eliminarlo, las unidades del juguete correspondiente deberán volver a estar disponibles en el catálogo y el destinatario quedará libre para recibir otro encargo.
+
+Opción 8. Consultar estadísticas
+Mostrar un informe con información general del taller:
+
+• Número total de encargos.
+
+• Número de encargos pendientes.
+
+• Número de encargos en fabricación.
+
+• Número de encargos terminados.
+
+• Número de encargos de cada prioridad.
+
+• Juguete más solicitado.
+
+• Juguetes que no tienen existencias.
+
+• Número de destinatarios que todavía no tienen un regalo asignado.
+
+Opción 9. Mostrar el listado de destinatarios
+Mostrar todos los destinatarios y señalar cuáles tienen ya un encargo y cuáles todavía no.
+
+Opción 0. Salir
+Finalizar la ejecución del programa.
+
+5. Requisitos de implementación
+Modularizar el programa, estructurándolo en funciones. Cada función deberá encargarse de una tarea concreta (por ejemplo, mostrar el menú, consultar el catálogo, buscar un encargo o modificar su estado).
+Evitar la repetición de código, reutilizando las funciones siempre que sea necesario.
+Validar los datos introducidos por el usuario y controlar las situaciones en las que una operación no pueda realizarse.
+Restricciones:
+
+• No se permite utilizar clases ni programación orientada a objetos.
+
+• No se permite utilizar enumeraciones (enum).
+
+• La información del catálogo, los destinatarios, los estados, las prioridades y los encargos se almacenará mediante listas.
+
+• No se permite sustituir las listas por diccionarios u otras estructuras de datos.
+
+• Se deberá evitar el uso de variables globales para gestionar los datos del programa.
+
+6. Entrega
+Se entregará el archivo Python con el código fuente del programa.
+
+El programa deberá estar ejecutarse correctamente y permitir realizar las operaciones indicadas mediante el menú interactivo.

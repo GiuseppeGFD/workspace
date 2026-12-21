@@ -13,6 +13,10 @@
 				</a>
 				<ul class="dropdown-menu">
 					<li><a class="dropdown-item" href="<?= base_url() ?>_bean/r">_Beans</a></li>
+					<li><a class="dropdown-item" href="<?= base_url() ?>alumno/r">Alumno</a></li>
+					<li><a class="dropdown-item" href="<?= base_url() ?>grupo/r">Grupo</a></li>
+					<li><a class="dropdown-item" href="<?= base_url() ?>modulo/r">Modulo</a></li>
+
 					<!-- una línea por cada concepto nuevo:
 					<li><a class="dropdown-item" href="<?= base_url() ?>jornada/r">Jornadas</a></li>
 					-->

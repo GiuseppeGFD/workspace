@@ -12,9 +12,15 @@
             </a>
         </div>
         <div class="col-12 col-md-6 col-lg-4">
+            <a class="tarjeta-enlace" href="<?= base_url() ?>grupo">
+                <span class="icono-caja"><span class="icono icono-capas" aria-hidden="true"></span></span>
+                <strong>Grupos</strong><span class="texto">Gestionar grupos</span>
+            </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
             <a class="tarjeta-enlace" href="<?= base_url() ?>modulo">
                 <span class="icono-caja"><span class="icono icono-capas" aria-hidden="true"></span></span>
-                <strong>Modulos</strong><span class="texto">Gestionar modulo</span>
+                <strong>Modulos</strong><span class="texto">Gestionar modulos</span>
             </a>
         </div>
         <div class="row g-3">
